@@ -1,5 +1,6 @@
 import { asset } from "./asset";
 import { stations } from "./data/stations";
+import { hasSeenIntro, markIntroSeen } from "./intro-seen";
 import { findPreview, type Preview } from "./itunes";
 
 const TUNING_SOUND = asset("/audio/tuning.wav");
@@ -92,6 +93,11 @@ export class RadioPlayer {
 
   // Intro
 
+  /** Closes the intro before it starts if this browser has already shown it. */
+  skipSeenIntro() {
+    if (this.state.introOpen && hasSeenIntro()) this.set({ introOpen: false });
+  }
+
   openIntro() {
     this.stop();
     this.silenceClick();
@@ -118,6 +124,7 @@ export class RadioPlayer {
 
   closeIntro() {
     if (!this.state.introOpen) return;
+    markIntroSeen();
     this.signalTicket++;
     this.stop();
     this.set({ introOpen: false });

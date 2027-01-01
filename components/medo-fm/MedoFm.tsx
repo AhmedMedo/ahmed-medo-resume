@@ -33,12 +33,15 @@ export function MedoFm() {
   // Child effects run first, so the intro waits for `ready` before playing.
   useEffect(() => {
     const detach = player.attach(audio.current!, click.current!);
+    player.skipSeenIntro();
     setReady(true);
     return detach;
   }, [player]);
 
   useEffect(() => {
     shell.current!.inert = introOpen;
+    // The inline script in app/layout.tsx hid the intro until now. Replay needs it visible.
+    if (!introOpen) delete document.documentElement.dataset.intro;
     if (!introOpen && returnFocus.current) {
       returnFocus.current = false;
       restart.current?.focus({ preventScroll: true });

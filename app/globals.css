@@ -807,7 +807,7 @@ details p {
   transition: opacity .23s;
 }
 
-#shutter[hidden] {
+html[data-intro="seen"] #shutter {
   display: none;
 }
 
