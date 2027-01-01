@@ -51,6 +51,21 @@ export const profile = {
   cvFileName: "Ahmed_Alaa.pdf",
 };
 
+export const aiWorkflow = {
+  title: "How I build with AI",
+  intro: "I don’t prompt and hope. I run a structured, agent-driven workflow with Claude Code.",
+  steps: [
+    { name: "Plan", description: "Break the work into small tasks with clear acceptance criteria." },
+    { name: "Design", description: "Settle architecture and interfaces before any code is written." },
+    { name: "Build", description: "Agents implement one verifiable slice at a time." },
+    {
+      name: "Review",
+      description: "Review agents check the work, then I review every change myself before it ships.",
+    },
+  ],
+  outcome: "The result: the speed of AI with the discipline of a senior engineer.",
+};
+
 export const education = {
   degree: "Bachelor of Computer and System Engineering",
   institution: "Ain Shams University",
@@ -86,8 +101,10 @@ export const skillCategories: SkillCategory[] = [
       "CLAUDE.md project context",
       "Parallel sessions",
       "Model selection",
+      "Agent-driven development workflow",
+      "Planning, design, build and review agents",
+      "MCP server development",
       "Model Context Protocol (MCP) integrations",
-      "AI-assisted development workflows",
       "Cursor",
     ],
   },
@@ -277,6 +294,13 @@ export const projects: PersonalProject[] = [
     description:
       "Designed, built and launched solo an AI-native Next.js SaaS boilerplate sold as source code (ignitra.dev), developed end-to-end with a Claude Code-driven workflow. Implemented streaming AI chat with multi-provider support (Anthropic Claude, OpenAI, Gemini) switchable through a single environment variable. Built token usage tracking and usage-based billing on Stripe, with Supabase authentication and row-level security. Set up SEO, Google Search Console, GA4 and Vercel Analytics, and wrote product documentation and legal pages.",
     tech: ["Next.js 15", "TypeScript", "Supabase", "Stripe", "Vercel AI SDK"],
+  },
+  {
+    title: "MCP Server for Tap Payments Integration",
+    year: 2026,
+    description:
+      "Built an MCP server for the Tap Payments platform that lets AI coding assistants add payment integration to a merchant’s website. It replaces hand-written API and SDK integration code by injecting a ready, working payment component directly into the site.",
+    tech: ["Model Context Protocol", "Tap Payments API", "Tap Payments SDK"],
   },
   {
     title: "TAS (Accounting/ERP)",
