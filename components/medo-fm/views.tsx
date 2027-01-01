@@ -1,5 +1,13 @@
-import type { ReactNode } from "react";
-import { aiWorkflow, education, profile, projects, skillCategories, type CaseStudy } from "@/lib/data/resume";
+import { Fragment, type ReactNode } from "react";
+import {
+  aiWorkflow,
+  education,
+  profile,
+  projects,
+  skillCategories,
+  workingWithMe,
+  type CaseStudy,
+} from "@/lib/data/resume";
 import { stations } from "@/lib/data/stations";
 
 function Heading({ kicker, children }: { kicker: string; children: ReactNode }) {
@@ -107,6 +115,17 @@ export function AboutView({ onExplore, onReadCaseStudies }: AboutViewProps) {
         <button type="button" id="readCaseStudies" onClick={onReadCaseStudies}>
           Read the case studies →
         </button>
+        <article className="story">
+          <h3>{workingWithMe.title}</h3>
+          <dl>
+            {workingWithMe.items.map(({ label, text }) => (
+              <Fragment key={label}>
+                <dt className="mark">{label}</dt>
+                <dd>{text}</dd>
+              </Fragment>
+            ))}
+          </dl>
+        </article>
         <article className="story">
           <h3>Get in touch</h3>
           <p>

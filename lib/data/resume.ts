@@ -76,6 +76,23 @@ export const aiWorkflow = {
   outcome: "The result: the speed of AI with the discipline of a senior engineer.",
 };
 
+export const workingWithMe = {
+  title: "Working with me",
+  items: [
+    { label: "Availability", text: "Available to start immediately." },
+    {
+      label: "Hours",
+      text: "09:00–17:00 Cairo time, flexible. Overlaps with European and Gulf business hours.",
+    },
+    { label: "Engagement", text: "Open to full-time and contract roles." },
+    { label: "English", text: "Fluent, in writing and in meetings." },
+    {
+      label: "Remote",
+      text: "Based in Egypt, working remotely with international teams since 2021.",
+    },
+  ],
+};
+
 export const education = {
   degree: "Bachelor of Computer and System Engineering",
   institution: "Ain Shams University",

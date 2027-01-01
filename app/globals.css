@@ -658,6 +658,7 @@ p {
 .story p,
 .story ol,
 .story ul,
+.story dl,
 #about p {
   color: #d4d1cb;
   font-size: clamp(15px,1.15vw,17px);
@@ -686,6 +687,30 @@ p {
   text-transform: none;
   letter-spacing: .02em;
   font-size: 14px;
+}
+
+.story dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: baseline;
+  gap: 7px 22px;
+  margin-bottom: 0;
+}
+
+.story dt.mark,
+.story dd {
+  margin: 0;
+}
+
+@media (max-width: 910px) {
+  .story dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .story dd + dt.mark {
+    margin-top: 10px;
+  }
 }
 
 .tags {
