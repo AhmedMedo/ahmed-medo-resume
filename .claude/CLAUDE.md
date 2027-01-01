@@ -35,7 +35,7 @@ Single-page interactive résumé (Next.js 14 App Router, TypeScript, plain CSS).
 
 ## Chat ("Ask" tab)
 
-- `AskView.tsx` and `lib/use-chat.ts` send questions to `app/api/chat/route.ts`, which streams plain text from `claude-haiku-5-5`. Thinking is off because it would count toward the 400 `max_tokens`.
+- `AskView.tsx` and `lib/use-chat.ts` send questions to `app/api/chat/route.ts`, which streams plain text from `claude-haiku-5-5`. Thinking is off because it would count toward the 700 `max_tokens`.
 - Answers come only from `renderKnowledgeBaseMarkdown()` in `lib/data/knowledge-base.ts`, built from `resume.ts`. Add any new résumé export there too.
 - Environment (see `.env.local.example`): `ANTHROPIC_API_KEY` is server-only, and the route returns 503 without it. `NEXT_PUBLIC_CHAT_ENABLED=true` shows the tab and is read at build time.
 - Limits: 12 messages of 600 characters (`lib/chat-limits.ts`; the client cuts older history and longer answers to fit), and 20 requests per 10 minutes per IP. The IP limit is in memory, so it is best-effort on serverless. The hard limit is the monthly spend cap in the Claude Console.

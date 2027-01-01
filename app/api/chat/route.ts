@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     // Resolves once Claude accepts the request, so a refused one still gets an error status.
     stream = await client.messages.create({
       model: "claude-haiku-5-5",
-      max_tokens: 400,
+      max_tokens: 700,
       // Thinking is on by default and would use up max_tokens.
       thinking: { type: "disabled" },
       system: SYSTEM_PROMPT,
