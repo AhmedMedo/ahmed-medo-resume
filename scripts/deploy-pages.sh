@@ -16,13 +16,19 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 # Build in a throwaway copy so the real tree (and a running dev server's
-# .next) is never touched.
-rsync -a --exclude node_modules --exclude .next --exclude .git --exclude out "$ROOT/" "$WORK/site/"
+# .next) is never touched. The chat needs a server, so its route and local
+# env files (which hold the API key) stay out of the copy.
+rsync -a --exclude node_modules --exclude .next --exclude .git --exclude out --exclude '.env*' "$ROOT/" "$WORK/site/"
 ln -s "$ROOT/node_modules" "$WORK/site/node_modules"
+rm -rf "$WORK/site/app/api"
 cd "$WORK/site"
 
-STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH="/$REPO" npm run build
+NEXT_PUBLIC_CHAT_ENABLED=false STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH="/$REPO" npm run build
 touch out/.nojekyll
+if grep -q "Ask Medo FM" out/index.html; then
+  echo "The static build contains the chat, which cannot work there." >&2
+  exit 1
+fi
 
 if [ "${DRY_RUN:-}" = "1" ]; then
   echo "DRY_RUN: built OK, not pushing. Output:"
