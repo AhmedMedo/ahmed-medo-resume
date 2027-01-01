@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build:medo": "tsc lib/data/resume.ts --target ES2020 --module commonjs --skipLibCheck --outDir build/medo-fm && node medo-fm/build.cjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -13,24 +12,14 @@
   "dependencies": {
     "next": "^14.2.5",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "framer-motion": "^11.3.19",
-    "@anthropic-ai/sdk": "^0.27.0",
-    "three": "^0.166.1",
-    "@react-three/fiber": "^8.16.8",
-    "@react-three/drei": "^9.109.2"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "typescript": "^5.5.4",
+    "@types/node": "^20.14.14",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
-    "@types/node": "^20.14.14",
-    "@types/three": "^0.166.0",
-    "@types/dom-speech-recognition": "^0.0.4",
-    "tailwindcss": "^3.4.7",
-    "postcss": "^8.4.40",
-    "autoprefixer": "^10.4.19",
     "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.5"
+    "eslint-config-next": "^14.2.5",
+    "typescript": "^5.5.4"
   }
 }

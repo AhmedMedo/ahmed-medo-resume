@@ -1,4 +1,13 @@
-import numpy as np, wave
+"""Generates the radio's tuning and station-switch sounds.
+
+Run with Python and NumPy from any directory: python3 scripts/make-signal.py
+"""
+from pathlib import Path
+import wave
+
+import numpy as np
+
+out=Path(__file__).resolve().parent.parent/'public'/'audio'
 rate=32000
 for name,length in [('tuning',1.85),('switch',.19)]:
  t=np.arange(int(rate*length))/rate
@@ -18,6 +27,6 @@ for name,length in [('tuning',1.85),('switch',.19)]:
    sound+=.105*np.sin(2*np.pi*hz*a)*np.exp(-16*a)*np.minimum(1,240*a)
  sound*=np.clip((length-t)*80,0,1)
  print(name, 'rms', np.mean(sound**2)**.5, 'peak',max(abs(sound)))
- with wave.open(name+'.wav','wb') as w:
+ with wave.open(str(out/(name+'.wav')),'wb') as w:
   w.setparams((1,2,rate,0,'NONE','NONE'))
   w.writeframes((np.clip(sound,-.95,.95)*32767).astype('<i2').tobytes())

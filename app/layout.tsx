@@ -1,19 +1,26 @@
-import type { Metadata } from "next";
-import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
+import type { Metadata, Viewport } from "next";
 import { profile } from "@/lib/data/resume";
-import { Providers } from "./providers";
 import "./globals.css";
 
+const title = `${profile.name} | ${profile.title} · Medo FM`;
+
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.tagline}`,
-  description: profile.tagline,
+  title,
+  description: profile.summary,
+  openGraph: { title, description: profile.summary, type: "website" },
 };
+
+export const viewport: Viewport = { themeColor: "#100f0e" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable}`}>
-      <body className="font-sans antialiased">
-        <Providers>{children}</Providers>
+    <html lang="en">
+      <body>
+        {/* The intro covers the page until JavaScript closes it. */}
+        <noscript>
+          <style>{"#shutter{display:none}"}</style>
+        </noscript>
+        {children}
       </body>
     </html>
   );

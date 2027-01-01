@@ -16,11 +16,10 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 # Build in a throwaway copy so the real tree (and a running dev server's
-# .next) is never touched, and so app/api can be dropped for the export.
+# .next) is never touched.
 rsync -a --exclude node_modules --exclude .next --exclude .git --exclude out "$ROOT/" "$WORK/site/"
 ln -s "$ROOT/node_modules" "$WORK/site/node_modules"
 cd "$WORK/site"
-rm -rf app/api
 
 STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH="/$REPO" npm run build
 touch out/.nojekyll

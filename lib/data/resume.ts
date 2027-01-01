@@ -8,6 +8,8 @@ export interface ExperienceProject {
 export interface ExperienceEntry {
   title: string;
   company: string;
+  /** Agency or contractor the role is through. */
+  via?: string;
   location: string;
   startDate: string;
   endDate: string;
@@ -28,26 +30,25 @@ export interface SkillCategory {
 
 export const profile = {
   name: "Ahmed Alaa",
-  assistantName: "Medo",
-  tagline:
-    "Senior Software Engineer building backend systems, APIs, and AI-powered features across fintech, telecom, and e-commerce.",
-  location: "Egypt (Remote)",
+  nickname: "Medo",
+  title: "Senior Full-Stack & AI Engineer",
+  tagline: "10+ years in backend systems, APIs and AI.",
+  // Used for search results and link previews.
+  summary:
+    "Senior Full-Stack & AI Engineer with 10+ years building backend systems, APIs and web platforms across fintech, e-commerce and data products, now focused on LLM-powered applications and AI-assisted engineering.",
+  about: [
+    "I’m a full-stack and AI engineer based in Egypt. For over ten years, I’ve built backend systems, APIs and web platforms across fintech, e-commerce and data products. I now focus on LLM-powered applications and AI-assisted engineering.",
+    "Today, I work on the Baltic Exchange’s maritime data platform through SAQAYA, building backend services and AI features.",
+  ],
   email: "ahmed.alaa.eldin.hamdy@gmail.com",
   phone: "+201021194536",
-  linkedin: "linkedin.com/in/ahmedalaa100",
   linkedinUrl: "https://linkedin.com/in/ahmedalaa100",
-  gitlab: "gitlab.com/AhmedMedo",
   gitlabUrl: "https://gitlab.com/AhmedMedo",
-  github: "github.com/AhmedMedo",
   githubUrl: "https://github.com/AhmedMedo",
+  ignitraUrl: "https://ignitra.dev",
   // Served from /public. Replace the file to update the CV.
   cvUrl: "/Ahmed_Alaa.pdf",
-  cvFileName: "Ahmed_Alaa_CV.pdf",
-  bioParagraphs: [
-    "Ahmed is a Senior Software Engineer with 9+ years of software development experience across backend engineering, web applications, APIs, cloud infrastructure, telecom platforms, fintech, e-commerce, and distributed systems.",
-    "His hands-on expertise spans PHP, Laravel, Symfony, Node.js, Python, React, Vue.js, AWS, Docker, Kubernetes, and CI/CD. Today he builds backend services and AI-powered features for the Baltic Exchange's market data platform.",
-    "He has a proven track record of owning complex features end-to-end, improving system performance and reliability, integrating third-party platforms, and collaborating with distributed engineering teams across international environments.",
-  ],
+  cvFileName: "Ahmed_Alaa.pdf",
 };
 
 export const education = {
@@ -58,64 +59,123 @@ export const education = {
   endDate: "May 2016",
 };
 
-export const stats: { value: string; label: string }[] = [
-  { value: "9+", label: "Years experience" },
-  { value: "5", label: "Companies" },
-  { value: "15", label: "Projects" },
-  { value: "30+", label: "Technologies" },
-];
-
 export const skillCategories: SkillCategory[] = [
+  {
+    label: "AI & LLM Engineering",
+    skills: [
+      "LLM application development",
+      "Retrieval-Augmented Generation (RAG)",
+      "Vector databases",
+      "Embeddings",
+      "AI agents",
+      "Tool/function calling",
+      "Prompt engineering",
+      "Streaming AI chat",
+      "Anthropic Claude API",
+      "OpenAI API",
+      "Google Gemini",
+      "Vercel AI SDK",
+      "LangChain",
+      "Token usage tracking and cost control",
+    ],
+  },
+  {
+    label: "Claude & Agentic Development",
+    skills: [
+      "Claude Code",
+      "CLAUDE.md project context",
+      "Parallel sessions",
+      "Model selection",
+      "Model Context Protocol (MCP) integrations",
+      "AI-assisted development workflows",
+      "Cursor",
+    ],
+  },
   {
     label: "Languages",
     skills: [
+      "Python",
+      "TypeScript",
+      "JavaScript",
       "PHP",
       "Node.js",
-      "Python",
       "Go",
-      "SQL (Postgres, MySQL, NoSQL)",
-      "JavaScript",
-      "TypeScript",
-      "HTML/CSS",
+      "SQL",
       "C/C++",
+      "HTML/CSS",
     ],
   },
   {
-    label: "Frameworks",
-    skills: ["Laravel", "Symfony", "Phalcon", "CodeIgniter", "Django", "Vue.js", "React", "Next.js"],
-  },
-  {
-    label: "DevOps",
-    skills: ["Git", "Docker", "Kubernetes", "AWS", "Jenkins", "Terraform", "CI/CD"],
-  },
-  {
-    label: "CMS",
-    skills: ["WordPress", "Shopify", "Magento"],
-  },
-  {
-    label: "AI & Generative AI",
+    label: "Backend",
     skills: [
-      "Large Language Models (LLMs)",
-      "Generative AI Applications",
-      "Prompt Engineering",
-      "OpenAI API",
-      "AI-powered Application Development",
-      "Retrieval-Augmented Generation (RAG)",
-      "Vector Databases",
-      "LangChain",
-      "AI Agents",
+      "FastAPI",
+      "Django",
+      "Laravel",
+      "Symfony",
+      "Phalcon",
+      "CodeIgniter",
+      "REST APIs",
+      "OAuth2",
     ],
   },
   {
-    label: "Others",
-    skills: ["ELK", "Grafana", "RabbitMQ", "Redis", "New Relic"],
+    label: "Frontend",
+    skills: [
+      "React",
+      "Next.js",
+      "Vue.js",
+      "React Native",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    label: "Databases & Messaging",
+    skills: [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Supabase",
+      "Redis",
+      "RabbitMQ",
+    ],
+  },
+  {
+    label: "Cloud & DevOps",
+    skills: [
+      "AWS (EC2, S3, Lambda, CloudFront, RDS)",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Jenkins",
+      "CI/CD",
+      "Git",
+      "Vercel",
+    ],
+  },
+  {
+    label: "Observability",
+    skills: [
+      "New Relic",
+      "ELK",
+      "Grafana",
+    ],
+  },
+  {
+    label: "Payments & CMS",
+    skills: [
+      "Stripe",
+      "WordPress",
+      "Shopify",
+      "Magento",
+    ],
   },
 ];
 
 export const experience: ExperienceEntry[] = [
   {
     title: "Senior Software Engineer",
-    company: "Baltic Exchange (via SAQAYA)",
+    company: "Baltic Exchange",
+    via: "SAQAYA",
     location: "Remote",
     startDate: "Nov 2023",
     endDate: "Present",
@@ -123,24 +183,24 @@ export const experience: ExperienceEntry[] = [
       {
         name: "Baltic Data Platform (BDP) V1 & V2",
         description:
-          "Developed and enhanced Baltic Data Platform, a market data platform supporting benchmark submission workflows and maritime data operations.",
+          "Build and maintain backend services and REST APIs in Python/FastAPI for a market data platform supporting benchmark submission workflows and maritime data operations.",
         responsibilities:
-          "Developed backend services, REST APIs, AI-powered features, scalable application components, and contributed to frontend development.",
-        tech: ["Python", "FastAPI", "React", "AI/LLM Technologies", "REST APIs", "Docker", "Cloud Services"],
+          "Developed AI-powered features using LLM technologies within the platform. Built scalable application components and contributed to the React frontend, with services containerized with Docker and deployed on cloud services.",
+        tech: ["Python", "FastAPI", "React", "LLMs", "REST APIs", "Docker"],
       },
     ],
   },
   {
     title: "Senior Software Engineer",
     company: "XM",
-    location: "Cyprus, Remote",
+    location: "Cyprus (Remote)",
     startDate: "Dec 2021",
     endDate: "Oct 2023",
     projects: [
       {
         name: "Promotions Engine",
-        description: "Symfony-based API and React dashboard for marketing campaigns.",
-        responsibilities: "Upgraded Symfony 5.4 → 6, collaborated with DevOps.",
+        description: "Worked on a Symfony-based API and React dashboard for marketing campaigns.",
+        responsibilities: "Upgraded the platform from Symfony 5.4 to Symfony 6 in collaboration with the DevOps team.",
         tech: [
           "Symfony 6/5.4",
           "React",
@@ -164,8 +224,8 @@ export const experience: ExperienceEntry[] = [
     projects: [
       {
         name: "Microfinance Portal",
-        description: "Vue.js dashboard + Laravel API for loan management.",
-        responsibilities: "Developed ACL for role-based access, redesigned auth flow.",
+        description: "Built a Vue.js dashboard and Laravel API for loan management.",
+        responsibilities: "Developed an ACL for role-based access control and redesigned the authentication flow.",
         tech: ["Laravel", "Vue.js", "OAuth2", "Node.js"],
       },
     ],
@@ -179,15 +239,15 @@ export const experience: ExperienceEntry[] = [
     projects: [
       {
         name: "MEDawi (Pharmacy App)",
-        description: "Mobile app for medication reminders and tracking.",
-        responsibilities: "Developed backend APIs, implemented push notifications.",
+        description: "Medication reminder and tracking mobile app.",
+        responsibilities: "Developed backend APIs in Symfony and implemented push notifications with Firebase.",
         tech: ["Symfony", "Firebase"],
       },
       {
         name: "ServU (Technician Booking)",
         description: "On-demand service booking platform.",
-        responsibilities: "Built booking engine, integrated payment gateway.",
-        tech: ["React Native", "Symfony"],
+        responsibilities: "Built the booking engine and integrated a payment gateway.",
+        tech: ["Symfony", "React Native"],
       },
     ],
   },
@@ -201,9 +261,9 @@ export const experience: ExperienceEntry[] = [
       {
         name: "Khabar News Platform & Business Applications",
         description:
-          "Developed and maintained web-based applications including content management systems and internal business solutions.",
+          "Developed and maintained web applications including content management systems and internal business solutions.",
         responsibilities:
-          "Designed backend features, developed database-driven modules, implemented APIs, optimized application performance, and supported production systems.",
+          "Designed backend features, database-driven modules and APIs. Optimized application performance and supported production systems.",
         tech: ["PHP", "Laravel", "Symfony", "MySQL", "JavaScript", "HTML/CSS", "REST APIs"],
       },
     ],
@@ -212,42 +272,42 @@ export const experience: ExperienceEntry[] = [
 
 export const projects: PersonalProject[] = [
   {
+    title: "Ignitra – AI-Native SaaS Boilerplate (Founder)",
+    year: 2026,
+    description:
+      "Designed, built and launched solo an AI-native Next.js SaaS boilerplate sold as source code (ignitra.dev), developed end-to-end with a Claude Code-driven workflow. Implemented streaming AI chat with multi-provider support (Anthropic Claude, OpenAI, Gemini) switchable through a single environment variable. Built token usage tracking and usage-based billing on Stripe, with Supabase authentication and row-level security. Set up SEO, Google Search Console, GA4 and Vercel Analytics, and wrote product documentation and legal pages.",
+    tech: ["Next.js 15", "TypeScript", "Supabase", "Stripe", "Vercel AI SDK"],
+  },
+  {
     title: "TAS (Accounting/ERP)",
     year: 2024,
     description:
       "Developed a multi-tenant accounting and ERP platform supporting customer accounts, business workflows, and financial operations. Implemented e-invoice integration features and supported API-based financial transactions.",
-    tech: ["Laravel", "Node.js", "HTML", "MySQL", "AWS EC2", "Vue.js"],
+    tech: ["Laravel", "Node.js", "MySQL", "AWS EC2", "Vue.js"],
   },
   {
-    title: "Giftit",
+    title: "Giftit & Ewysh (Zone1 Side Project)",
     year: 2023,
     description:
       "Led development activities, designed features, and delivered required application functionality. Integrated application components, improved workflows, and enhanced system usability.",
-    tech: ["Laravel", "Node.js", "HTML", "MySQL", "AWS EC2", "Vue.js"],
-  },
-  {
-    title: "Ewysh (Zone1 Side Project)",
-    year: 2023,
-    description:
-      "Led development activities, designed features, and delivered required application functionality. Integrated application components, improved workflows, and enhanced system usability.",
-    tech: ["Laravel", "Node.js", "React", "MySQL", "AWS"],
+    tech: ["Laravel", "Node.js", "React", "Vue.js", "MySQL", "AWS EC2"],
   },
   {
     title: "Zone1",
     year: 2021,
     description:
-      "Led a team to develop a multi-tenant e-card system. Built an e-card sending engine that sends over 10,000 emails to recipients, and met with clients to present the application.",
-    tech: ["Laravel", "HTML", "MySQL", "AWS EC2", "AWS RDS", "JavaScript"],
+      "Led the team developing a multi-tenant ecard system and presented the application to clients. Developed the ecard sending engine, delivering over 10,000 emails to recipients.",
+    tech: ["Laravel", "MySQL", "AWS EC2", "AWS RDS", "JavaScript"],
   },
   {
-    title: "Telgani - Car Rental Platform",
+    title: "Telgani – Car Rental Platform",
     year: 2021,
     description:
       "Developed backend services and APIs for a scalable vehicle booking and rental platform. Optimized database queries and improved application performance.",
     tech: ["Laravel", "React"],
   },
   {
-    title: "Brimore - Go-To-Market Platform",
+    title: "Brimore – Go-To-Market Platform",
     year: 2021,
     description:
       "Developed backend services supporting supplier, customer, and transaction workflows. Implemented business logic and API integrations for platform operations.",
