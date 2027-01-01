@@ -33,6 +33,14 @@ Single-page interactive résumé (Next.js 14 App Router, TypeScript, plain CSS).
 - The intro shows once per browser. Closing it sets `medo-fm:intro-seen` in localStorage (`lib/intro-seen.ts`); delete that key to see it again, or use "Replay intro".
 - The intro is open in the server-rendered HTML to avoid a flash of the page before it. For returning visitors, an inline script in `app/layout.tsx` sets `data-intro="seen"` on `<html>` before the first paint, which hides it until the player closes it on mount. `app/layout.tsx` also hides it when JavaScript is off.
 
+## Chat ("Ask" tab)
+
+- `AskView.tsx` and `lib/use-chat.ts` send questions to `app/api/chat/route.ts`, which streams plain text from `claude-haiku-5-5`. Thinking is off because it would count toward the 400 `max_tokens`.
+- Answers come only from `renderKnowledgeBaseMarkdown()` in `lib/data/knowledge-base.ts`, built from `resume.ts`. Add any new résumé export there too.
+- Environment (see `.env.local.example`): `ANTHROPIC_API_KEY` is server-only, and the route returns 503 without it. `NEXT_PUBLIC_CHAT_ENABLED=true` shows the tab and is read at build time.
+- Limits: 12 messages of 600 characters (`lib/chat-limits.ts`; the client cuts older history and longer answers to fit), and 20 requests per 10 minutes per IP. The IP limit is in memory, so it is best-effort on serverless. The hard limit is the monthly spend cap in the Claude Console.
+- The static export ships without the chat. `deploy-pages.sh` removes `app/api` and local env files from its copy and turns the switch off. `deploy.yml` does not, so its build fails on a branch that has the route.
+
 ## Styling
 
 `app/globals.css` is the only stylesheet. Sizes on the radio face use `cqw` so it scales as one piece. The layout stacks at 910px and below. Preserve the existing look.
