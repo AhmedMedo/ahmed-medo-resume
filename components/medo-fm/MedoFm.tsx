@@ -77,7 +77,7 @@ export function MedoFm() {
       }
       const target = event.target as Element;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (target.closest("summary,audio,input,.tabbar")) return;
+      if (target.closest("summary,audio,input,textarea,.tabbar")) return;
       const back = event.key === "ArrowUp" || event.key === "ArrowLeft";
       if (!back && event.key !== "ArrowDown" && event.key !== "ArrowRight") return;
       // Up and down scroll the résumé while it has focus.

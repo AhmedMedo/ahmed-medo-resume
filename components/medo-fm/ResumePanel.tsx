@@ -3,12 +3,23 @@ import { asset } from "@/lib/asset";
 import { profile } from "@/lib/data/resume";
 import { stations } from "@/lib/data/stations";
 import type { RadioPlayer, RadioState } from "@/lib/radio-player";
+import { AskView } from "./AskView";
 import { PlayButton } from "./PlayButton";
 import { AboutView, ExperienceView, ProjectsView, SkillsView } from "./views";
 
-const VIEWS = { about: "About", experience: "Experience", skills: "Skills", projects: "Projects" } as const;
+const VIEWS = {
+  about: "About",
+  experience: "Experience",
+  skills: "Skills",
+  projects: "Projects",
+  ask: "Ask",
+} as const;
 
 export type View = keyof typeof VIEWS;
+
+// The chat needs a server, so the static GitHub Pages build leaves it out.
+const CHAT_ENABLED = process.env.NEXT_PUBLIC_CHAT_ENABLED === "true";
+const TABS = (Object.keys(VIEWS) as View[]).filter((name) => name !== "ask" || CHAT_ENABLED);
 
 interface ResumePanelProps {
   player: RadioPlayer;
@@ -112,7 +123,7 @@ export function ResumePanel({
       </div>
 
       <nav className="tabbar" aria-label="Résumé sections">
-        {(Object.keys(VIEWS) as View[]).map((name) => (
+        {TABS.map((name) => (
           <button key={name} type="button" aria-pressed={name === view} onClick={() => onOpenView(name)}>
             {VIEWS[name]}
           </button>
@@ -138,6 +149,11 @@ export function ResumePanel({
         <div hidden={view !== "projects"}>
           <ProjectsView />
         </div>
+        {CHAT_ENABLED && (
+          <div hidden={view !== "ask"}>
+            <AskView />
+          </div>
+        )}
         <div className="flip">
           <button type="button" onClick={onBackToRadio}>
             ↑ Back to the radio

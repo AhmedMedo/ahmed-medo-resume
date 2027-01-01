@@ -848,6 +848,116 @@ details .story > :first-child {
   overflow-wrap: anywhere;
 }
 
+.ask .note {
+  color: #b9b5af;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.ask .note a {
+  color: var(--light);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.suggestions button {
+  background: #ffffff09;
+  color: #ebe8e2;
+  border: 1px solid #ffffff21;
+  border-radius: 5px;
+  padding: 8px 11px;
+  font: 13px/1.45 var(--mono);
+  text-align: start;
+}
+
+.suggestions button:hover:enabled {
+  border-color: var(--accent);
+  color: var(--light);
+}
+
+.messages {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.messages p {
+  max-width: 88%;
+  color: #d4d1cb;
+  font-size: clamp(15px,1.15vw,17px);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.messages .answer {
+  justify-self: start;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 14px;
+}
+
+.messages .question {
+  justify-self: end;
+  background: #ffffff12;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 13px;
+}
+
+.messages .pending {
+  color: #b9b5af;
+}
+
+.messages .failed {
+  color: var(--light);
+}
+
+.ask form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  scroll-margin: 16px;
+}
+
+.ask textarea {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+  background: #0006;
+  color: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 10px 12px;
+  /* Smaller text makes iOS zoom the page on focus. */
+  font: 16px/1.5 Arial,sans-serif;
+}
+
+.ask textarea::placeholder {
+  color: #a29e98;
+}
+
+.ask form button {
+  background: var(--accent);
+  color: #171717;
+  border: 0;
+  border-radius: 40px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ask :disabled {
+  opacity: .5;
+  cursor: default;
+}
+
 #shutter {
   position: fixed;
   inset: 0;

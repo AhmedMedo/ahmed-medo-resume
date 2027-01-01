@@ -10,7 +10,7 @@ import {
 } from "@/lib/data/resume";
 import { stations } from "@/lib/data/stations";
 
-function Heading({ kicker, children }: { kicker: string; children: ReactNode }) {
+export function Heading({ kicker, children }: { kicker: string; children: ReactNode }) {
   return (
     <>
       <div className="kicker">{kicker}</div>
