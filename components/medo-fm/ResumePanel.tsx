@@ -52,42 +52,45 @@ export function ResumePanel({
         <PlayButton id="replay" player={player} radio={radio} />
       </header>
 
-      <div className="radioStrip">
-        <div aria-live="polite">
-          <strong>
-            0{channel + 1} / {localSong ? "Local song" : track.title}
-          </strong>
-          <span id="artist">{localSong ?? track.artist}</span>
-        </div>
-        <div className="tools">
-          <button
-            id="choose"
-            type="button"
-            title="Pick a file to play from this device. It is never uploaded."
-            onClick={() => fileInput.current!.click()}
-          >
-            {localSong ? "Change file" : "Use local song"}
-          </button>
-          {localSong && (
-            <button id="forget" type="button" onClick={() => player.forgetFile()}>
-              Remove
+      {/* A silent visitor gets the space for the résumé instead. */}
+      {!radio.muted && (
+        <div className="radioStrip">
+          <div aria-live="polite">
+            <strong>
+              0{channel + 1} / {localSong ? "Local song" : track.title}
+            </strong>
+            <span id="artist">{localSong ?? track.artist}</span>
+          </div>
+          <div className="tools">
+            <button
+              id="choose"
+              type="button"
+              title="Pick a file to play from this device. It is never uploaded."
+              onClick={() => fileInput.current!.click()}
+            >
+              {localSong ? "Change file" : "Use local song"}
             </button>
-          )}
-          <input
-            id="file"
-            ref={fileInput}
-            type="file"
-            accept="audio/*,.mp3,.m4a,.wav"
-            aria-label="Local song"
-            hidden
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) player.useFile(file);
-              event.target.value = "";
-            }}
-          />
+            {localSong && (
+              <button id="forget" type="button" onClick={() => player.forgetFile()}>
+                Remove
+              </button>
+            )}
+            <input
+              id="file"
+              ref={fileInput}
+              type="file"
+              accept="audio/*,.mp3,.m4a,.wav"
+              aria-label="Local song"
+              hidden
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) player.useFile(file);
+                event.target.value = "";
+              }}
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       <div id="player" hidden={!radio.showPlayer}>
         <div className="feedback">
