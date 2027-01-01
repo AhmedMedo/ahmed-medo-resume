@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { aiWorkflow, education, profile, projects, skillCategories } from "@/lib/data/resume";
+import { aiWorkflow, education, profile, projects, skillCategories, type CaseStudy } from "@/lib/data/resume";
 import { stations } from "@/lib/data/stations";
 
 function Heading({ kicker, children }: { kicker: string; children: ReactNode }) {
@@ -39,6 +39,29 @@ function Story({ name, description, responsibilities, tech }: StoryProps) {
           <p>{responsibilities}</p>
         </>
       )}
+      <Tags items={tech} />
+    </article>
+  );
+}
+
+function CaseStudyStory({ caseStudy, tech }: { caseStudy: CaseStudy; tech: string[] }) {
+  const { problem, built, decisions, closingLabel, closing } = caseStudy;
+  return (
+    <article className="story">
+      <strong className="mark">The problem</strong>
+      <p>{problem}</p>
+      <strong className="mark">What I built</strong>
+      <p>{built}</p>
+      <strong className="mark">{decisions.length === 1 ? "Key decision" : "Key decisions"}</strong>
+      <ul>
+        {decisions.map(({ name, text }) => (
+          <li key={name}>
+            <strong>{name}:</strong> {text}
+          </li>
+        ))}
+      </ul>
+      <strong className="mark">{closingLabel}</strong>
+      <p>{closing}</p>
       <Tags items={tech} />
     </article>
   );
@@ -152,13 +175,18 @@ export function ProjectsView() {
   return (
     <>
       <Heading kicker="Selected projects">Project archive</Heading>
-      {projects.map(({ title, year, description, tech }, index) => (
-        <details key={title} open={index === 0}>
+      {projects.map(({ title, year, description, tech, caseStudy }) => (
+        <details key={title} open={Boolean(caseStudy)}>
           <summary>
             <span className="mark">{year}</span>
             {title}
+            {caseStudy && <span className="badge">Case study</span>}
           </summary>
-          <Story description={description} tech={tech} />
+          {caseStudy ? (
+            <CaseStudyStory caseStudy={caseStudy} tech={tech} />
+          ) : (
+            <Story description={description} tech={tech} />
+          )}
         </details>
       ))}
     </>
