@@ -122,7 +122,10 @@ export function ResumePanel({
       {/* Every view stays in the page, so search engines can read the whole résumé. */}
       <div tabIndex={0} id="readout" ref={readoutRef} role="region" aria-label="Résumé details">
         <div hidden={view !== "about"}>
-          <AboutView onExplore={() => onOpenView("experience")} />
+          <AboutView
+            onExplore={() => onOpenView("experience")}
+            onReadCaseStudies={() => onOpenView("projects")}
+          />
         </div>
         {stations.map((station, index) => (
           <div key={station.company} hidden={view !== "experience" || index !== channel}>

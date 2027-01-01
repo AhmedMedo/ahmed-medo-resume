@@ -995,7 +995,8 @@ html[data-intro="seen"] #shutter {
   color: var(--light);
 }
 
-#explore {
+#explore,
+#readCaseStudies {
   padding: 10px 0;
   margin-top: 10px;
   font-weight: 700;
@@ -1004,7 +1005,8 @@ html[data-intro="seen"] #shutter {
   border: 0;
 }
 
-#explore:hover {
+#explore:hover,
+#readCaseStudies:hover {
   text-decoration: underline;
 }
 

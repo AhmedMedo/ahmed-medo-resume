@@ -67,7 +67,12 @@ function CaseStudyStory({ caseStudy, tech }: { caseStudy: CaseStudy; tech: strin
   );
 }
 
-export function AboutView({ onExplore }: { onExplore: () => void }) {
+interface AboutViewProps {
+  onExplore: () => void;
+  onReadCaseStudies: () => void;
+}
+
+export function AboutView({ onExplore, onReadCaseStudies }: AboutViewProps) {
   return (
     <>
       <Heading kicker={`${profile.name} · ${profile.title}`}>
@@ -99,6 +104,9 @@ export function AboutView({ onExplore }: { onExplore: () => void }) {
           </ol>
           <p>{aiWorkflow.outcome}</p>
         </article>
+        <button type="button" id="readCaseStudies" onClick={onReadCaseStudies}>
+          Read the case studies →
+        </button>
         <article className="story">
           <h3>Get in touch</h3>
           <p>
