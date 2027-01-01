@@ -16,11 +16,21 @@ export interface ExperienceEntry {
   projects: ExperienceProject[];
 }
 
+export interface CaseStudy {
+  problem: string;
+  built: string;
+  decisions: { name: string; text: string }[];
+  closingLabel: string;
+  closing: string;
+}
+
 export interface PersonalProject {
   title: string;
   year: number;
   description: string;
   tech: string[];
+  /** Shown in place of the description. */
+  caseStudy?: CaseStudy;
 }
 
 export interface SkillCategory {
@@ -294,6 +304,28 @@ export const projects: PersonalProject[] = [
     description:
       "Designed, built and launched solo an AI-native Next.js SaaS boilerplate sold as source code (ignitra.dev), developed end-to-end with a Claude Code-driven workflow. Implemented streaming AI chat with multi-provider support (Anthropic Claude, OpenAI, Gemini) switchable through a single environment variable. Built token usage tracking and usage-based billing on Stripe, with Supabase authentication and row-level security. Set up SEO, Google Search Console, GA4 and Vercel Analytics, and wrote product documentation and legal pages.",
     tech: ["Next.js 15", "TypeScript", "Supabase", "Stripe", "Vercel AI SDK"],
+    caseStudy: {
+      problem:
+        "Developers and agencies building AI products for clients lose the first weeks of every project on the same groundwork: sign-in, payments, connecting an AI provider, and tracking what users consume. None of that is the product the client is paying for.",
+      built:
+        "A production-ready Next.js foundation with all of it in place: authentication, Stripe payments, streaming AI chat, token tracking and usage-based billing.",
+      decisions: [
+        {
+          name: "Provider independence",
+          text: "Claude, OpenAI and Gemini are switched with a single environment variable, so a client is never locked to one vendor.",
+        },
+        {
+          name: "Cost visibility from day one",
+          text: "Token usage is tracked and tied to billing, because AI cost is the first thing that breaks a product’s margins.",
+        },
+        {
+          name: "Data isolation in the database",
+          text: "Supabase row-level security protects each customer’s data at the data layer, not only in application code.",
+        },
+      ],
+      closingLabel: "Where it stands",
+      closing: "Live at ignitra.dev and sold as source code. Designed, built and launched solo.",
+    },
   },
   {
     title: "MCP Server for Tap Payments Integration",
@@ -301,6 +333,20 @@ export const projects: PersonalProject[] = [
     description:
       "Built an MCP server for the Tap Payments platform that lets AI coding assistants add payment integration to a merchant’s website. It replaces hand-written API and SDK integration code by injecting a ready, working payment component directly into the site.",
     tech: ["Model Context Protocol", "Tap Payments API", "Tap Payments SDK"],
+    caseStudy: {
+      problem:
+        "A merchant who wants to accept payments on their website has to read the API documentation, install the SDK, then write and debug the integration by hand. It is slow, and mistakes in payment code are costly.",
+      built:
+        "An MCP server for the Tap Payments platform that lets an AI coding assistant add the payment integration itself.",
+      decisions: [
+        {
+          name: "A ready component, not generated code",
+          text: "The server injects a ready, working payment component instead of having the assistant write raw API calls. Generated payment code can differ every time and hide mistakes. A ready component is the same proven integration every time.",
+        },
+      ],
+      closingLabel: "Why it matters",
+      closing: "Payment integration changes from a development task into a single request.",
+    },
   },
   {
     title: "TAS (Accounting/ERP)",
