@@ -1,5 +1,25 @@
 # Ahmed Alaa — Portfolio
 
+## Medo FM
+
+Open [public/medo-fm.html](public/medo-fm.html) in a browser to review the interactive radio résumé. The file includes the artwork, tuning sounds and CV. On macOS you can open it from the repository root without installing dependencies.
+
+```bash
+open public/medo-fm.html
+```
+
+Use the dial or arrow keys to change employers. If the browser blocks autoplay, click **Listen** to enable sound. Song previews require access to Apple's catalog. **Use local song** plays a file from your device for the current tab only.
+
+With the Next.js development server running, visit [localhost:3000/medo-fm.html](http://localhost:3000/medo-fm.html). The original portfolio remains at `/`.
+
+### Editing Medo FM
+
+Edit the layout and dial in `medo-fm/template.html`, the opening sequence in `medo-fm/intro.js`, and audio playback in `medo-fm/player.js`. The build uses the shared résumé in `lib/data/resume.ts`, the CV in `public/Ahmed_Alaa.pdf`, and the image and WAV files in `medo-fm/assets/`.
+
+After installing the project dependencies with `npm install`, run `npm run build:medo` and commit the updated `public/medo-fm.html` with your source changes. The optional `make-signal.py` script regenerates the two sound effects when run from `medo-fm/assets/` with Python and NumPy.
+
+## Original Next.js portfolio
+
 A personal developer portfolio built with Next.js (App Router), TypeScript, and Tailwind CSS, featuring an AI chat assistant ("Medo") grounded in the real resume content, and a 3D avatar hero powered by React Three Fiber.
 
 ## Stack
