@@ -27,7 +27,8 @@ export const initialRadioState: RadioState = {
   channel: 0,
   tuneCount: 0,
   introOpen: true,
-  muted: false,
+  // Silent until the visitor uses a sound control.
+  muted: true,
   blocked: false,
   loading: false,
   playing: false,
@@ -54,8 +55,9 @@ export class RadioPlayer {
   // Bumped to ignore the results of outdated async work.
   private songTicket = 0;
   private signalTicket = 0;
-  // A finished preview should follow the dial. An explicit pause should not.
-  private musicOn = true;
+  // Whether songs follow the dial. Turning sound on starts that, and an
+  // explicit pause stops it. A preview that merely finished does not.
+  private musicOn = false;
   // The opening signal was refused and is still owed to the visitor.
   private pendingSignal = false;
   // The signal is playing outside the intro, with the song to follow.
@@ -175,7 +177,7 @@ export class RadioPlayer {
     }
   }
 
-  /** Lets any ordinary click start audio that the browser blocked. */
+  /** Lets any ordinary click start audio the visitor asked for but the browser blocked. */
   unlock() {
     const { blocked, muted, introOpen } = this.state;
     if (blocked && !muted && !introOpen) this.playSong();
