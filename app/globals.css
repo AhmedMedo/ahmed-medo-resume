@@ -656,11 +656,26 @@ p {
 }
 
 .story p,
+.story ol,
 #about p {
   color: #d4d1cb;
   font-size: clamp(15px,1.15vw,17px);
   line-height: 1.55;
   margin-top: 9px;
+}
+
+.story ol {
+  margin-bottom: 0;
+  padding-left: 1.3em;
+}
+
+.story li + li {
+  margin-top: 5px;
+}
+
+.story li::marker,
+.story li strong {
+  color: var(--light);
 }
 
 .story .mark {

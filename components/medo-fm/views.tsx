@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { education, profile, projects, skillCategories } from "@/lib/data/resume";
+import { aiWorkflow, education, profile, projects, skillCategories } from "@/lib/data/resume";
 import { stations } from "@/lib/data/stations";
 
 function Heading({ kicker, children }: { kicker: string; children: ReactNode }) {
@@ -64,6 +64,18 @@ export function AboutView({ onExplore }: { onExplore: () => void }) {
         <button type="button" id="explore" onClick={onExplore}>
           Explore my experience →
         </button>
+        <article className="story">
+          <h3>{aiWorkflow.title}</h3>
+          <p>{aiWorkflow.intro}</p>
+          <ol>
+            {aiWorkflow.steps.map(({ name, description }) => (
+              <li key={name}>
+                <strong>{name}:</strong> {description}
+              </li>
+            ))}
+          </ol>
+          <p>{aiWorkflow.outcome}</p>
+        </article>
         <article className="story">
           <h3>Get in touch</h3>
           <p>
