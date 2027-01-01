@@ -29,7 +29,9 @@ Single-page interactive résumé (Next.js 14 App Router, TypeScript, plain CSS).
 - `components/medo-fm/RadioFace.tsx` lays transparent controls and live text over `assets/radio.webp` by percentage. The name, company list and button labels are painted into the image. The title and tagline are live text.
 - Station colors come from rotating the display's hue with `backdrop-filter` (`--tilt`) plus `--accent` and `--light`, set in `MedoFm.tsx`.
 - `ResumePanel.tsx` keeps every view in the DOM and hides inactive ones, so the whole résumé is in the server-rendered HTML.
-- The intro is open in the server-rendered HTML to avoid a flash of the page before it. `app/layout.tsx` hides it when JavaScript is off.
+- Sound is opt-in. The radio starts muted and nothing may play until the visitor uses a sound control: the `#sound` button, a `PlayButton`, "Use local song" or the intro's "Turn sound on". Any new code that starts audio must check `muted` first. The track strip (`.radioStrip`) is rendered only while sound is on.
+- The intro shows once per browser. Closing it sets `medo-fm:intro-seen` in localStorage (`lib/intro-seen.ts`); delete that key to see it again, or use "Replay intro".
+- The intro is open in the server-rendered HTML to avoid a flash of the page before it. For returning visitors, an inline script in `app/layout.tsx` sets `data-intro="seen"` on `<html>` before the first paint, which hides it until the player closes it on mount. `app/layout.tsx` also hides it when JavaScript is off.
 
 ## Styling
 
